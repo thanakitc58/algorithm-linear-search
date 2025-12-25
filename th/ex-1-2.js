@@ -10,7 +10,14 @@
 */
 
 // Start coding here
-
+function findIfProductsExist(products,targetNumber) {
+    for (let i = 0; i < products.length; i++) {
+        if(products[i].name === targetNumber){
+            return i
+        }
+    }
+    return -1
+}
 const products = [
   { id: 2, name: "Desk Chair", price: 300, category: "Furniture", zone: "C" },
   { id: 8, name: "Keyboard", price: 100, category: "Electronics", zone: "E" },
@@ -20,3 +27,5 @@ const products = [
 
 console.log(findIfProductsExist(products, "Running Shoes")); // 3
 console.log(findIfProductsExist(products, "Pepsi")); // -1
+
+

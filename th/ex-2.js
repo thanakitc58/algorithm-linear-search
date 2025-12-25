@@ -13,6 +13,20 @@
 */
 
 // Start coding here
+function findIfProductsAvailable(products,targetProduct,targetQuantity) {
+       for (let i = 0; i < products.length; i++) {
+
+        // แนวคิดคือให้วนชื่อ products ว่าใช่ tragetproduct ที่ส่งมาไหม และถ้าใช้ ให้วน products จำนวนสินค้าว่าตามเงื่อนไขไหม
+          if(products[i].name === targetProduct && products[i].quantity >= targetQuantity){
+            return `${products[i].quantity} ${products[i].name}(s) are available at Zone ${products[i].zone}`
+          }else if(products[i].name === targetProduct && products[i].quantity < targetQuantity){
+            return `Sorry, we've got only ${products[i].quantity} ${products[i].name}(s) available at Zone ${products[i].zone}`
+          }
+       }
+        
+return `We don't have ${targetProduct}`
+    }
+
 
 const products = [
   { name: "Chocolate Milk", quantity: 10, zone: "A1" },
@@ -25,7 +39,7 @@ const products = [
 console.log(findIfProductsAvailable(products, "Chocolate Milk", 3));
 // 3 Chocolate Milk(s) are available at Zone A1
 
-console.log(findIfProductsAvailable(products, "Pepsi", 10));
+console.log(findIfProductsAvailable(products, "Pepsi", 6));
 // Sorry, we've got only 5 Pepsi(s) available at Zone B2
 
 console.log(findIfProductsAvailable(products, "Charger", 1));
